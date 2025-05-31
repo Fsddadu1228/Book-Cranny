@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Order Confirmation | Book & Cranny</title>
+</head>
+<body>
+    <nav>
+        
+    </nav>
+
+    <div class="content">
+        <h1 class="title">Thank You for Your Purchase!</h1>
+        <p>Your order has been successfully placed. Here are the details:</p>
+
+        <h2>Order Summary</h2>
+        <div class="cartItems" id="cartItems">
+           
+        </div>
+        <p id="totalPrice">Total: ₱0.00</p>
+
+        <h2>Shipping Information</h2>
+        <p id="shippingInfo"></p>
+
+        <button onclick="continueShopping()">Continue Shopping</button>
+    </div>
+
+    <footer>
+      
+    </footer>
+
+    <script>
+        function displayOrderSummary() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let total = 0;
+
+            
+            cartItemsContainer.innerHTML = '';
+
+            cart.forEach(item => {
+                const itemDiv = document.createElement('div');
+                const itemTotal = item.price * item.quantity; 
+                itemDiv.className = 'cartItem';
+                itemDiv.innerHTML = `${item.title} - ₱${item.price.toFixed(2)} x ${item.quantity} = ₱${itemTotal.toFixed(2)}`;
+                cartItemsContainer.appendChild(itemDiv);
+                total += itemTotal; 
+            });
+
+            document.getElementById('totalPrice').textContent = `Total: ₱${total.toFixed(2)}`;
+
+            
+            const shippingInfo = JSON.parse(localStorage.getItem('shippingInfo'));
+            if (shippingInfo) {
+                document.getElementById('shippingInfo').innerHTML = `
+                    Name: ${shippingInfo.name}<br>
+                    Address: ${shippingInfo.address}<br>
+                    Email: ${shippingInfo.email}<br>
+                    Payment Method: ${shippingInfo.payment}
+                `;
+            }
+        }
+
+        function continueShopping() {
+            localStorage.removeItem('cart'); 
+            window.location.href = "index.html"; 
+        }
+
+        
+        window.onload = displayOrderSummary;
+
+
+    </script>
+</body>
+</html>

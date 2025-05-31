@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Books | Book & Cranny</title>  
+    <link rel="stylesheet" href="style(7).css">
+</head>
+<body>
+    <nav>
+        <div class="navTop">
+            <div class="logo">
+                <a href="index.html"><img src="./img/logo.png" alt="Book & Cranny Logo"></a>
+            </div>
+            <div class="navRight">
+                <div class="signin">
+                    <img src="./img/signin.png" alt="Sign In Icon">
+                    <a href="signin.html" target="_blank">SIGN IN</a>
+                </div>
+
+                <a href="addtocart.html">
+                        <i class="fas fa-shopping-cart"></i>
+                        CART
+                    </a> 
+
+
+                <div class="search">
+                    <input type="text" placeholder="Search Book & Cranny" class="searchInput" onkeyup="searchBooks()">
+                </div>
+            </div>
+        </div>
+        <div class="navBottom">
+            <a href="index.html"><p class="botItem">HOME</p></a>
+            <div class="dropdown">
+                <a href="books.html"><button class="dropbtn">BOOKS</button></a>
+                <div class="dropdownContent">
+                    <a href="education.html">Education</a>
+                    <a href="novel.html">Novels</a>
+                    <a href="children.html">Children's</a>
+                </div>
+            </div>
+            <a href="about-us.html"><p class="botItem">ABOUT US</p></a>
+        </div>
+    </nav>
+
+    <div class="content">
+        <h1 class="title">SHOP BY CATEGORY</h1>
+        <div class="category">
+            <div class="categoryItem">
+                <div class="categoryText">
+                    <p class="categoryTitle">Education</p>
+                    <p class="categoryDesc">A collection of books containing a comprehensive compilation of lessons to help you learn and grow in various subjects and disciplines.</p>
+                    <a href="education.html" class="shopnow">SHOP NOW</a>
+                </div>
+                <div class="categoryPhotos">
+                    <img src="./img/education1.webp" class="categoryImg" alt="Education Book 1">
+                    <img src="./img/education2.webp" class="categoryImg" alt="Education Book 2">
+                    <img src="./img/education3.webp" class="categoryImg" alt="Education Book 3">
+                </div>
+            </div>
+            <div class="categoryItem">
+                <div class="categoryText">
+                    <p class="categoryTitle">Novels</p>
+                    <p class="categoryDesc">Immerse yourself in captivating stories from various genres and times. From classics to contemporary bestsellers.</p>
+                    <a href="novel.html" class="shopnow">SHOP NOW</a>
+                </div>
+                <div class="categoryPhotos">
+                    <img src="./img/novel1.webp" class="categoryImg" alt="Novel Book 1">
+                    <img src="./img/novel2.webp" class="categoryImg" alt="Novel Book 2">
+                    <img src="./img/novel3.webp" class="categoryImg" alt="Novel Book 3">
+                </div>
+            </div>
+            <div class="categoryItem">
+                <div class="categoryText">
+                    <p class="categoryTitle">Children's</p>
+                    <p class="categoryDesc">Spark imagination and foster a love for reading with our wide selection of books for young readers of all ages.</p>
+                    <a href="children.html" class="shopnow">SHOP NOW</a>
+                </div>
+                <div class="categoryPhotos">
+                    <img src="./img/children1.webp" class="categoryImg" alt="Children's Book 1">
+                    <img src="./img/children2.webp" class="categoryImg" alt="Children's Book 2">
+                    <img src="./img/children3.webp" class="categoryImg" alt="Children's Book 3">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer">
+            <img src="./img/footerlogo.png" class="footerLogo" alt="Book & Cranny Footer Logo">
+        </div>
+        <div class="footer">
+            <p class="footerTitle">For inquiries/concerns get in touch with us at</p>
+            <div class="footerItem">
+                <img src="./img/mail.png" class="footerIcon" alt="Email Icon">
+                <a href="mailto:bookandcranny@gmail.com" class="footerMail">bookandcranny@gmail.com</a>
+            </div>
+            <div class="footerItem">
+                <img src="./img/phone.png" class="footerIcon" alt="Phone Icon">
+                <a href="tel:+639123456789" class="footerNumber">0912 345 6789</a>
+            </div>
+        </div>
+        <div class="footer">
+            <p class="footerTitle">FOLLOW OUR SOCIAL MEDIA</p>
+            <div class="footerItem">
+                <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><img src="./img/facebook.png" class="social" alt="Facebook"></a>
+                <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><img src="./img/instagram.png" class="social" alt="Instagram"></a>
+                <a href="https://www.x.com" target="_blank" aria-label="Twitter"><img src="./img/twitter.png" class="social" alt="Twitter"></a>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        function searchBooks() {
+            const input = document.querySelector('.searchInput').value.toLowerCase();
+            const categories = document.querySelectorAll('.categoryItem');
+            let hasResults = false;
+            
+            categories.forEach(category => {
+                const title = category.querySelector('.categoryTitle').textContent.toLowerCase();
+                const desc = category.querySelector('.categoryDesc').textContent.toLowerCase();
+                
+                if (title.includes(input) || desc.includes(input)) {
+                    category.style.display = "flex";
+                    hasResults = true;
+                } else {
+                    category.style.display = "none";
+                }
+            });
+            
+            // Show message if no results found
+            const titleElement = document.querySelector('.title');
+            if (!hasResults && input.length > 0) {
+                if (!document.querySelector('.no-results')) {
+                    const noResults = document.createElement('p');
+                    noResults.className = 'no-results';
+                    noResults.textContent = 'No matching categories found. Try a different search term.';
+                    noResults.style.textAlign = 'center';
+                    noResults.style.marginTop = '2rem';
+                    noResults.style.color = 'var(--dark)';
+                    titleElement.insertAdjacentElement('afterend', noResults);
+                }
+            } else {
+                const noResults = document.querySelector('.no-results');
+                if (noResults) noResults.remove();
+            }
+        }
+        
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add animation on scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.categoryItem').forEach(item => {
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>

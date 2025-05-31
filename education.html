@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Education Books | Book & Cranny</title>  
+   <link rel="stylesheet" href="style(1).css">
+</head>
+<body>
+    <nav>
+        <div class="navTop">
+            <div class="logo">
+                <a href="index.html"><img src="./img/logo.png" alt="Book & Cranny Logo"></a>
+            </div>
+            <div class="navRight">
+                <div class="signin">
+                    <a href="signin.html" target="_blank">
+                        <img src="./img/signin.png" alt="Sign In Icon">
+                        SIGN IN
+                    </a>
+                    <a href="addtocart.html">
+                        <i class="fas fa-shopping-cart"></i>
+                        CART
+                    </a> 
+                </div>
+                <div class="search">
+                    <input type="text" placeholder="Search Book & Cranny" class="searchInput" onkeyup="searchBooks()">
+                </div>
+            </div>
+        </div>
+        <div class="navBottom">
+            <a href="index.html"><p class="botItem">HOME</p></a>
+            <div class="dropdown">
+                <a href="books.html"><button class="dropbtn">BOOKS</button></a>
+                <div class="dropdownContent">
+                    <a href="education.html">Education</a>
+                    <a href="novel.html">Novels</a>
+                    <a href="children.html">Children's</a>
+                </div>
+            </div>
+            <a href="about-us.html"><p class="botItem">ABOUT US</p></a>
+        </div>
+    </nav>
+
+    <div class="content">
+        <h1 class="title">EDUCATION BOOKS</h1>
+        
+        <div class="filter-bar">
+            <div class="filter-group">
+                <span class="filter-label">Sort by:</span>
+                <select class="filter-select" id="sortBy">
+                    <option value="title-asc">Title (A-Z)</option>
+                    <option value="title-desc">Title (Z-A)</option>
+                    <option value="price-asc">Price (Low to High)</option>
+                    <option value="price-desc">Price (High to Low)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Filter by price:</span>
+                <select class="filter-select" id="filterPrice">
+                    <option value="all">All Prices</option>
+                    <option value="0-1000">Under ₱1,000</option>
+                    <option value="1000-1500">₱1,000 - ₱1,500</option>
+                    <option value="1500-2000">₱1,500 - ₱2,000</option>
+                    <option value="2000">Over ₱2,000</option>
+                </select>
+            </div>
+        </div>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>ISBN</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="Product"><img src="./img/education1.webp" class="productImg" alt="Instructional Design For Dummies"></td>
+                    <td data-label="Title" class="book-title">Instructional Design For Dummies (Paperback)</td>
+                    <td data-label="Description" class="book-desc">The streamlined, simplified, beginner-friendly introduction to instructional design. Instructional Design For Dummies will teach you how to design and build learning content to create effective, engaging learning experiences that lead to improved learning outcomes and skill development.</td>
+                    <td data-label="Price" class="book-price">₱1,497.00</td>
+                    <td data-label="ISBN" class="book-isbn">9781394211586</td>
+                    <td data-label="Action" class="action-cell">
+                        <input type="number" class="quantity-input" id="quantity1" value="1" min="1" max="10">
+                        <button class="add-to-cart" onclick="addToCart('Instructional Design For Dummies (Paperback)', 1497.00, '9781394211586', 'education1.webp', document.getElementById('quantity1').value)">
+                            <i class="fas fa-cart-plus"></i> Add
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-label="Product"><img src="./img/education2.webp" class="productImg" alt="Digital SAT Prep Plus 2024"></td>
+                    <td data-label="Title" class="book-title">Digital SAT Prep Plus 2024: Includes 1 Full Length Practice Test, 700+ Practice Questions (Paperback)</td>
+                    <td data-label="Description" class="book-desc">Rated "Best of the Best" in SAT Prep Books by BestReviews, May 2021. Kaplan's Digital SAT Prep Plus 2024 is fully redesigned to prepare you for the digital SAT. With expert strategies, clear explanations, and realistic practice, including online quizzes, this comprehensive book will have you ready for the digital SAT.</td>
+                    <td data-label="Price" class="book-price">₱2,089.00</td>
+                    <td data-label="ISBN" class="book-isbn">9781506287300</td>
+                    <td data-label="Action" class="action-cell">
+                        <input type="number" class="quantity-input" id="quantity2" value="1" min="1" max="10">
+                        <button class="add-to-cart" onclick="addToCart('Digital SAT Prep Plus 2024', 2089.00, '9781506287300', 'education2.webp', document.getElementById('quantity2').value)">
+                            <i class="fas fa-cart-plus"></i> Add
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-label="Product"><img src="./img/education3.webp" class="productImg" alt="GMAT Official Guide"></td>
+                    <td data-label="Title" class="book-title">GMAT Official Guide Quantitative Review 2023-2024, Focus Edition (Paperback)</td>
+                    <td data-label="Description" class="book-desc">GMAT Official Guide Quantitative Review 2023-2024, Focus Edition: Includes Book + Online Question Bank + Digital Flashcards + Mobile App. The practice adds up with 150+ additional Quantitative Reasoning questions and detailed answer explanations to master the problem-solving questions on the GMAT exam.</td>
+                    <td data-label="Price" class="book-price">₱1,257.00</td>
+                    <td data-label="ISBN" class="book-isbn">9781394169955</td>
+                    <td data-label="Action" class="action-cell">
+                        <input type="number" class="quantity-input" id="quantity3" value="1" min="1" max="10">
+                        <button class="add-to-cart" onclick="addToCart('GMAT Official Guide Quantitative Review', 1257.00, '9781394169955', 'education3.webp', document.getElementById('quantity3').value)">
+                            <i class="fas fa-cart-plus"></i> Add
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+    
+    <footer>
+        <div class="footer">
+            <img src="./img/footerlogo.png" class="footerLogo" alt="Book & Cranny Footer Logo">
+        </div>
+        <div class="footer">
+            <p class="footerTitle">For inquiries/concerns get in touch with us at</p>
+            <div class="footerItem">
+                <img src="./img/mail.png" class="footerIcon" alt="Email Icon">
+                <a href="mailto:bookandcranny@gmail.com" class="footerMail">bookandcranny@gmail.com</a>
+            </div>
+            <div class="footerItem">
+                <img src="./img/phone.png" class="footerIcon" alt="Phone Icon">
+                <a href="tel:+639123456789" class="footerNumber">0912 345 6789</a>
+            </div>
+        </div>
+        <div class="footer">
+            <p class="footerTitle">FOLLOW OUR SOCIAL MEDIA</p>
+            <div class="footerItem">
+                <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><img src="./img/facebook.png" class="social" alt="Facebook"></a>
+                <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><img src="./img/instagram.png" class="social" alt="Instagram"></a>
+                <a href="https://www.x.com" target="_blank" aria-label="Twitter"><img src="./img/twitter.png" class="social" alt="Twitter"></a>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Search functionality
+        function searchBooks() {
+            const input = document.querySelector('.searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('.table tbody tr');
+            let hasResults = false;
+            
+            rows.forEach(row => {
+                const title = row.cells[1].textContent.toLowerCase();
+                const desc = row.cells[2].textContent.toLowerCase();
+                
+                if (title.includes(input) || desc.includes(input)) {
+                    row.style.display = "";
+                    hasResults = true;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+            
+            // Show message if no results found
+            const titleElement = document.querySelector('.title');
+            if (!hasResults && input.length > 0) {
+                if (!document.querySelector('.no-results')) {
+                    const noResults = document.createElement('p');
+                    noResults.className = 'no-results';
+                    noResults.textContent = 'No matching books found. Try a different search term.';
+                    noResults.style.textAlign = 'center';
+                    noResults.style.marginTop = '2rem';
+                    noResults.style.color = 'var(--dark)';
+                    titleElement.insertAdjacentElement('afterend', noResults);
+                }
+            } else {
+                const noResults = document.querySelector('.no-results');
+                if (noResults) noResults.remove();
+            }
+        }
+
+        // Add to cart functionality with toast notification
+        function addToCart(title, price, isbn, image, quantity) {
+            if (!quantity || quantity < 1) {
+                showToast('Please enter a valid quantity', 'error');
+                return;
+            }
+            
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.isbn === isbn);
+            
+            if (existingItem) {
+                existingItem.quantity += parseInt(quantity);
+            } else {
+                cart.push({
+                    title,
+                    price,
+                    isbn,
+                    image,
+                    quantity: parseInt(quantity)
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            showToast(`${quantity} ${quantity > 1 ? 'copies' : 'copy'} of "${title}" added to cart!`);
+            updateCartCount();
+        }
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type === 'error' ? 'toast-error' : ''}`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Update cart count in navigation
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartLink = document.querySelector('.signin a[href="addtocart.html"]');
+            
+            if (totalItems > 0) {
+                const existingBadge = cartLink.querySelector('.cart-badge');
+                if (existingBadge) {
+                    existingBadge.textContent = totalItems;
+                } else {
+                    const badge = document.createElement('span');
+                    badge.className = 'cart-badge';
+                    badge.textContent = totalItems;
+                    badge.style.marginLeft = '0.5rem';
+                    badge.style.backgroundColor = 'var(--accent)';
+                    badge.style.color = 'white';
+                    badge.style.borderRadius = '50%';
+                    badge.style.width = '20px';
+                    badge.style.height = '20px';
+                    badge.style.display = 'inline-flex';
+                    badge.style.justifyContent = 'center';
+                    badge.style.alignItems = 'center';
+                    badge.style.fontSize = '0.8rem';
+                    cartLink.appendChild(badge);
+                }
+            } else {
+                const badge = cartLink.querySelector('.cart-badge');
+                if (badge) {
+                    badge.remove();
+                }
+            }
+        }
+
+        // Sorting functionality
+        document.getElementById('sortBy').addEventListener('change', function() {
+            const sortValue = this.value;
+            const tbody = document.querySelector('.table tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            
+            rows.sort((a, b) => {
+                const aTitle = a.cells[1].textContent.toLowerCase();
+                const bTitle = b.cells[1].textContent.toLowerCase();
+                const aPrice = parseFloat(a.cells[3].textContent.replace(/[^\d.]/g, ''));
+                const bPrice = parseFloat(b.cells[3].textContent.replace(/[^\d.]/g, ''));
+                
+                switch(sortValue) {
+                    case 'title-asc':
+                        return aTitle.localeCompare(bTitle);
+                    case 'title-desc':
+                        return bTitle.localeCompare(aTitle);
+                    case 'price-asc':
+                        return aPrice - bPrice;
+                    case 'price-desc':
+                        return bPrice - aPrice;
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Remove all rows
+            rows.forEach(row => tbody.removeChild(row));
+            
+            // Add sorted rows
+            rows.forEach(row => tbody.appendChild(row));
+        });
+
+        // Price filtering
+        document.getElementById('filterPrice').addEventListener('change', function() {
+            const filterValue = this.value;
+            const rows = document.querySelectorAll('.table tbody tr');
+            
+            rows.forEach(row => {
+                const price = parseFloat(row.cells[3].textContent.replace(/[^\d.]/g, ''));
+                let showRow = true;
+                
+                switch(filterValue) {
+                    case '0-1000':
+                        showRow = price < 1000;
+                        break;
+                    case '1000-1500':
+                        showRow = price >= 1000 && price < 1500;
+                        break;
+                    case '1500-2000':
+                        showRow = price >= 1500 && price < 2000;
+                        break;
+                    case '2000':
+                        showRow = price >= 2000;
+                        break;
+                    default:
+                        showRow = true;
+                }
+                
+                row.style.display = showRow ? "" : "none";
+            });
+        });
+
+        // Initialize cart count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

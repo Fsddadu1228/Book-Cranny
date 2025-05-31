@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>Your Cart | Book & Cranny</title>
+   <link rel="stylesheet" href="style(9).css">
+</head>
+<body>
+    <nav>
+        <div class="navTop">
+            <div class="logo"> 
+                <a href="index.html"><img src="./img/logo.png" alt="Book & Cranny Logo"></a>
+            </div>
+            <div class="navRight">
+                <div class="signin">
+                    <img src="./img/signin.png" alt="Sign In">
+                    <a href="signin.html" target="_blank">SIGN IN</a>
+                    <a href="addtocart.html" id="cartLink"><i class="fas fa-shopping-cart"></i> Cart (<span id="cartCount">0</span>)</a>
+                </div>
+                <div class="search">
+                    <input type="text" placeholder="Search Book & Cranny" class="searchInput" onkeyup="searchBooks()">
+                    <i class="fas fa-search" style="position: absolute; right: 15px; top: 10px; color: #aaa;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="navBottom">
+            <a href="index.html"><p class="botItem">HOME</p></a>
+            <div class="dropdown">
+                <a href="books.html"><button class="dropbtn">BOOKS</button></a>
+                <div class="dropdownContent">
+                    <a href="education.html">Education</a>
+                    <a href="novel.html">Novels</a>
+                    <a href="children.html">Children's</a>
+                </div>
+            </div>
+            <a href="about-us.html"><p class="botItem">ABOUT US</p></a>
+        </div>
+    </nav>
+
+    <div class="content">
+        <h1 class="title">Your Shopping Cart</h1>
+        
+        <div class="cartItems" id="cartItems">
+            <!-- Cart items will be dynamically inserted here -->
+        </div>
+        
+        <div class="cartSummary" id="cartSummary">
+            <!-- Summary will be dynamically inserted here -->
+        </div>
+        
+        <div class="cartActions">
+            <button class="cartBtn continueBtn" onclick="continueShopping()">
+                <i class="fas fa-arrow-left"></i> Continue Shopping
+            </button>
+            <button class="cartBtn checkoutBtn" onclick="checkout()" id="checkoutBtn" disabled>
+                Proceed to Checkout <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer">
+            <img src="./img/footerlogo.png" class="footerLogo" alt="Footer Logo">
+            <p>Your one-stop shop for all your reading needs.</p>
+        </div>
+        <div class="footer">
+            <p class="footerTitle">For inquiries/concerns get in touch with us at</p>
+            <div class="footerItem">
+                <img src="./img/mail.png" class="footerIcon" alt="Mail Icon">
+                <a href="mailto:bookandcranny@gmail.com" class="footerMail">bookandcranny@gmail.com</a>
+            </div>
+            <div class="footerItem">
+                <img src="./img/phone.png" class="footerIcon" alt="Phone Icon">
+                <a href="tel:+639123456789" class="footerNumber">0912 345 6789</a>
+            </div>
+        </div>
+        <div class="footer">
+            <p class="footerTitle">FOLLOW OUR SOCIAL MEDIA</p>
+            <div class="footerItem">
+                <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><img src="./img/facebook.png" class="social" alt="Facebook"></a>
+                <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><img src="./img/instagram.png" class="social" alt="Instagram"></a>
+                <a href="https://www.x.com" target="_blank" aria-label="Twitter"><img src="./img/twitter.png" class="social" alt="Twitter"></a>
+            </div>
+            <p style="margin-top: 20px;">&copy; 2023 Book & Cranny. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize cart count
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            displayCart();
+        });
+        
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        function displayCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartSummaryContainer = document.getElementById('cartSummary');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let subtotal = 0;
+            
+            // Clear containers
+            cartItemsContainer.innerHTML = '';
+            cartSummaryContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                // Show empty cart message
+                cartItemsContainer.innerHTML = `
+                    <div class="emptyCart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Looks like you haven't added any items to your cart yet</p>
+                        <a href="books.html" class="emptyCartBtn">Browse Books</a>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            // Display each cart item
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cartItem';
+                itemElement.innerHTML = `
+                 
+                    <div class="itemDetails">
+                        <h3 class="itemTitle">${item.title}</h3>
+                        <p class="itemPrice">₱${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="itemControls">
+                        <div class="quantityControl">
+                            <button class="quantityBtn" onclick="changeQuantity(${index}, -1)">-</button>
+                            <input type="number" class="quantityInput" value="${item.quantity}" min="1" 
+                                   onchange="updateQuantity(${index}, this.value)">
+                            <button class="quantityBtn" onclick="changeQuantity(${index}, 1)">+</button>
+                        </div>
+                        <div class="itemTotal">₱${itemTotal.toFixed(2)}</div>
+                        <button class="removeBtn" onclick="removeFromCart(${index})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+            });
+            
+            // Display summary
+            const shipping = subtotal > 1000 ? 0 : 50; // Free shipping for orders over ₱1000
+            const total = subtotal + shipping;
+            
+            cartSummaryContainer.innerHTML = `
+                <div class="summaryRow">
+                    <span>Subtotal:</span>
+                    <span>₱${subtotal.toFixed(2)}</span>
+                </div>
+                <div class="summaryRow">
+                    <span>Shipping:</span>
+                    <span>${shipping === 0 ? 'FREE' : '₱' + shipping.toFixed(2)}</span>
+                </div>
+                <div class="summaryRow summaryTotal">
+                    <span>Total:</span>
+                    <span>₱${total.toFixed(2)}</span>
+                </div>
+                ${subtotal < 1000 ? 
+                    `<div class="summaryRow" style="color: var(--success-color); font-style: italic;">
+                        Add ₱${(1000 - subtotal).toFixed(2)} more to get free shipping!
+                    </div>` : 
+                    `<div class="summaryRow" style="color: var(--success-color);">
+                        <i class="fas fa-check-circle"></i> You've qualified for free shipping!
+                    </div>`
+                }
+            `;
+            
+            // Enable checkout button
+            checkoutBtn.disabled = false;
+        }
+        
+        function changeQuantity(index, change) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const newQuantity = cart[index].quantity + change;
+            
+            if (newQuantity < 1) return;
+            
+            cart[index].quantity = newQuantity;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            displayCart();
+        }
+        
+        function updateQuantity(index, quantity) {
+    quantity = parseInt(quantity);
+    if (isNaN(quantity)) return;  // Corrected line
+
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart[index].quantity = quantity;
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    displayCart();
+}
+
+        
+        function removeFromCart(index) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            displayCart();
+        }
+        
+        function checkout() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) return;
+            
+            // Save total for checkout page
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = subtotal > 1000 ? 0 : 50;
+            const total = subtotal + shipping;
+            
+            localStorage.setItem('checkoutTotal', total.toFixed(2));
+            window.location.href = "checkout.html";
+        }
+        
+        function continueShopping() {
+            window.location.href = "books.html";
+        }
+    </script>
+</body>
+</html>

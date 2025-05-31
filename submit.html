@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Submission Confirmation | Book & Cranny</title>
+</head>
+<body>
+   
+
+    <div class="content">
+        <h1 class="title">Thank You for Creating an Account!</h1>
+        <p>Your account has been successfully created. Here are the details you submitted:</p>
+
+        <h2>Account Details</h2>
+        <div id="accountDetails">
+           
+        </div>
+
+        <button onclick="continueShopping()">Continue Shopping</button>
+    </div>
+
+   
+
+    <script>
+        function displayAccountDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = urlParams.get('name');
+            const email = urlParams.get('email');
+            const gender = urlParams.get('gender');
+            const birth = urlParams.get('birth');
+            const country = urlParams.get('country');
+            const interests = urlParams.getAll('interest').join(', ');
+
+            const detailsDiv = document.getElementById('accountDetails');
+            detailsDiv.innerHTML = `
+                <p><strong>Full Name:</strong> ${name}</p>
+                <p><strong>Email Address:</strong> ${email}</p>
+                <p><strong>Gender:</strong> ${gender}</p>
+                <p><strong>Date of Birth:</strong> ${birth}</p>
+                <p><strong>Country:</strong> ${country}</p>
+                <p><strong>Interests:</strong> ${interests}</p>
+            `;
+        }
+
+        function continueShopping() {
+            window.location.href = "index.html";
+        }
+
+    
+        window.onload = displayAccountDetails;
+    </script>
+</body>
+</html>
