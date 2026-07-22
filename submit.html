@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/confirmation.css">
+    <link rel="stylesheet" href="css/design-system.css">
     <title>Submission Confirmation | Book & Cranny</title>
 </head>
-<body>
-   
+<body class="confirmation-page">
+    <nav>
+        <div class="navTop">
+            <div class="logo"><a href="index.html"><img src="img/logo.png" alt="Book & Cranny"></a></div>
+            <div class="navRight"><a href="login.html" class="button-primary">Log in</a></div>
+        </div>
+    </nav>
 
     <div class="content">
         <h1 class="title">Thank You for Creating an Account!</h1>
@@ -22,35 +28,21 @@
         <button onclick="continueShopping()">Continue Shopping</button>
     </div>
 
-   
+    <footer>
+        <div class="footer">
+            <img src="img/footerlogo.png" class="footerLogo" alt="Book & Cranny">
+            <p>Your reading journey starts here.</p>
+        </div>
+        <div class="footer">
+            <p class="footerTitle">Need help?</p>
+            <div class="footerItem"><img src="img/mail.png" class="footerIcon" alt=""><a href="mailto:bookandcranny@gmail.com">bookandcranny@gmail.com</a></div>
+        </div>
+        <div class="footer">
+            <p>&copy; <span data-current-year></span> Book & Cranny.</p>
+        </div>
+    </footer>
 
-    <script>
-        function displayAccountDetails() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const name = urlParams.get('name');
-            const email = urlParams.get('email');
-            const gender = urlParams.get('gender');
-            const birth = urlParams.get('birth');
-            const country = urlParams.get('country');
-            const interests = urlParams.getAll('interest').join(', ');
-
-            const detailsDiv = document.getElementById('accountDetails');
-            detailsDiv.innerHTML = `
-                <p><strong>Full Name:</strong> ${name}</p>
-                <p><strong>Email Address:</strong> ${email}</p>
-                <p><strong>Gender:</strong> ${gender}</p>
-                <p><strong>Date of Birth:</strong> ${birth}</p>
-                <p><strong>Country:</strong> ${country}</p>
-                <p><strong>Interests:</strong> ${interests}</p>
-            `;
-        }
-
-        function continueShopping() {
-            window.location.href = "index.html";
-        }
-
-    
-        window.onload = displayAccountDetails;
-    </script>
+    <script src="js/pages/submit.js"></script>
+    <script src="js/site.js"></script>
 </body>
 </html>

@@ -6,7 +6,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Books | Book & Cranny</title>  
-    <link rel="stylesheet" href="style(7).css">
+    <link rel="stylesheet" href="css/catalog.css">
+    <link rel="stylesheet" href="css/design-system.css">
 </head>
 <body>
     <nav>
@@ -17,7 +18,7 @@
             <div class="navRight">
                 <div class="signin">
                     <img src="./img/signin.png" alt="Sign In Icon">
-                    <a href="signin.html" target="_blank">SIGN IN</a>
+                    <a href="signin.html">SIGN IN</a>
                 </div>
 
                 <a href="addtocart.html">
@@ -27,14 +28,14 @@
 
 
                 <div class="search">
-                    <input type="text" placeholder="Search Book & Cranny" class="searchInput" onkeyup="searchBooks()">
+                    <input type="search" placeholder="Search Book & Cranny" class="searchInput" aria-label="Search book categories" onkeyup="searchBooks()">
                 </div>
             </div>
         </div>
         <div class="navBottom">
             <a href="index.html"><p class="botItem">HOME</p></a>
             <div class="dropdown">
-                <a href="books.html"><button class="dropbtn">BOOKS</button></a>
+                <a href="books.html" class="dropbtn">BOOKS</a>
                 <div class="dropdownContent">
                     <a href="education.html">Education</a>
                     <a href="novel.html">Novels</a>
@@ -112,67 +113,7 @@
         </div>
     </footer>
     
-    <script>
-        function searchBooks() {
-            const input = document.querySelector('.searchInput').value.toLowerCase();
-            const categories = document.querySelectorAll('.categoryItem');
-            let hasResults = false;
-            
-            categories.forEach(category => {
-                const title = category.querySelector('.categoryTitle').textContent.toLowerCase();
-                const desc = category.querySelector('.categoryDesc').textContent.toLowerCase();
-                
-                if (title.includes(input) || desc.includes(input)) {
-                    category.style.display = "flex";
-                    hasResults = true;
-                } else {
-                    category.style.display = "none";
-                }
-            });
-            
-            // Show message if no results found
-            const titleElement = document.querySelector('.title');
-            if (!hasResults && input.length > 0) {
-                if (!document.querySelector('.no-results')) {
-                    const noResults = document.createElement('p');
-                    noResults.className = 'no-results';
-                    noResults.textContent = 'No matching categories found. Try a different search term.';
-                    noResults.style.textAlign = 'center';
-                    noResults.style.marginTop = '2rem';
-                    noResults.style.color = 'var(--dark)';
-                    titleElement.insertAdjacentElement('afterend', noResults);
-                }
-            } else {
-                const noResults = document.querySelector('.no-results');
-                if (noResults) noResults.remove();
-            }
-        }
-        
-        // Add smooth scroll behavior
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-        
-        // Add animation on scroll
-        document.addEventListener('DOMContentLoaded', () => {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = 1;
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, { threshold: 0.1 });
-            
-            document.querySelectorAll('.categoryItem').forEach(item => {
-                observer.observe(item);
-            });
-        });
-    </script>
+    <script src="js/pages/books.js"></script>
+    <script src="js/site.js"></script>
 </body>
 </html>

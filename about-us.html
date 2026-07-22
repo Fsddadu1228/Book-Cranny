@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style(8).css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/design-system.css">
     <title>About Us | Book & Cranny</title>  
 </head>
 <body>
@@ -17,7 +18,7 @@
             <div class="navRight">
                 <div class="signin">
                     <img src="./img/signin.png" alt="Sign In Icon">
-                    <a href="signin.html" target="_blank">SIGN IN</a>
+                    <a href="signin.html">SIGN IN</a>
                 </div>
 
                  <a href="addtocart.html">
@@ -26,14 +27,14 @@
                     </a> 
                 
                 <div class="search">
-                    <input type="text" placeholder="Search Book & Cranny" class="searchInput">
+                    <input type="search" placeholder="Search Book & Cranny" class="searchInput" aria-label="Search books">
                 </div>
             </div>
         </div>
         <div class="navBottom">
             <a href="index.html"><p class="botItem">HOME</p></a>
             <div class="dropdown">
-                <a href="books.html"><button class="dropbtn">BOOKS</button></a>
+                <a href="books.html" class="dropbtn">BOOKS</a>
                 <div class="dropdownContent">
                     <a href="education.html">Education</a>
                     <a href="novel.html">Novels</a>
@@ -72,7 +73,7 @@
                 <div class="testimonial">
                     <p class="testimonialText">Book & Cranny is my happy place! The staff recommendations are always spot on, and I've discovered so many new favorite authors thanks to them.</p>
                     <div class="testimonialAuthor">
-                        <img src="https://randomuser.me/api/portraits/women/22.jpg" class="authorImg" alt="Jessica M.">
+                        <div class="authorAvatar" aria-hidden="true">JM</div>
                         <div class="authorInfo">
                             <h4>Jessica M.</h4>
                             <p>Regular Customer</p>
@@ -83,7 +84,7 @@
                 <div class="testimonial">
                     <p class="testimonialText">As an English teacher, I appreciate the carefully curated selection. They have all the classics but also introduce me to contemporary works I can share with my students.</p>
                     <div class="testimonialAuthor">
-                        <img src="https://randomuser.me/api/portraits/men/45.jpg" class="authorImg" alt="David P.">
+                        <div class="authorAvatar" aria-hidden="true">DP</div>
                         <div class="authorInfo">
                             <h4>David P.</h4>
                             <p>High School Teacher</p>
@@ -94,7 +95,7 @@
                 <div class="testimonial">
                     <p class="testimonialText">The children's section is magical! My kids beg to visit every weekend for story time. We've built our home library almost entirely from Book & Cranny.</p>
                     <div class="testimonialAuthor">
-                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="authorImg" alt="Sophia K.">
+                        <div class="authorAvatar" aria-hidden="true">SK</div>
                         <div class="authorInfo">
                             <h4>Sophia K.</h4>
                             <p>Parent of Two</p>
@@ -105,7 +106,7 @@
                 <div class="testimonial">
                     <p class="testimonialText">I moved to the area recently and Book & Cranny immediately felt like home. The staff remembered my preferences after just one visit!</p>
                     <div class="testimonialAuthor">
-                        <img src="https://randomuser.me/api/portraits/men/71.jpg" class="authorImg" alt="Thomas R.">
+                        <div class="authorAvatar" aria-hidden="true">TR</div>
                         <div class="authorInfo">
                             <h4>Thomas R.</h4>
                             <p>New Resident</p>
@@ -128,7 +129,7 @@
     <footer>
         <div class="footer">
             <img src="./img/footerlogo.png" class="footerLogo" alt="Book & Cranny Footer Logo">
-            <p style="margin-top: 20px;">© 2023 Book & Cranny. All rights reserved.</p>
+            <p style="margin-top: 20px;">© <span data-current-year></span> Book & Cranny. All rights reserved.</p>
         </div>
         <div class="footer">
             <p class="footerTitle">For inquiries/concerns get in touch with us at</p>
@@ -163,92 +164,7 @@
         <i class="fas fa-arrow-up"></i>
     </div>
     
-    <script>
-        // Back to Top Button
-        const backToTop = document.getElementById('backToTop');
-        
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                backToTop.classList.add('active');
-            } else {
-                backToTop.classList.remove('active');
-            }
-        });
-        
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-        
-        // Testimonial slider auto-scroll
-        const slider = document.querySelector('.testimonialSlider');
-        let isDown = false;
-        let startX;
-        let scrollLeft;
-        
-        slider.addEventListener('mousedown', (e) => {
-            isDown = true;
-            startX = e.pageX - slider.offsetLeft;
-            scrollLeft = slider.scrollLeft;
-        });
-        
-        slider.addEventListener('mouseleave', () => {
-            isDown = false;
-        });
-        
-        slider.addEventListener('mouseup', () => {
-            isDown = false;
-        });
-        
-        slider.addEventListener('mousemove', (e) => {
-            if(!isDown) return;
-            e.preventDefault();
-            const x = e.pageX - slider.offsetLeft;
-            const walk = (x - startX) * 2;
-            slider.scrollLeft = scrollLeft - walk;
-        });
-        
-        // Auto-scroll testimonials
-        let scrollAmount = 0;
-        const scrollSpeed = 1;
-        const scrollDelay = 3000;
-        
-        function autoScrollTestimonials() {
-            const maxScroll = slider.scrollWidth - slider.clientWidth;
-            
-            if (scrollAmount >= maxScroll) {
-                scrollAmount = 0;
-                slider.scrollTo({
-                    left: 0,
-                    behavior: 'instant'
-                });
-            } else {
-                scrollAmount += scrollSpeed;
-                slider.scrollTo({
-                    left: scrollAmount,
-                    behavior: 'smooth'
-                });
-            }
-            
-            setTimeout(autoScrollTestimonials, scrollDelay);
-        }
-        
-        // Start auto-scroll after page loads
-        window.addEventListener('load', () => {
-            setTimeout(autoScrollTestimonials, scrollDelay);
-        });
-        
-        // Newsletter form submission
-        const newsletterForm = document.querySelector('.newsletterForm');
-        newsletterForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const email = newsletterForm.querySelector('input').value;
-            // Here you would typically send the email to your server
-            alert(`Thank you for subscribing with ${email}! You'll receive our next newsletter soon.`);
-            newsletterForm.reset();
-        });
-    </script>
+    <script src="js/pages/about-us.js"></script>
+    <script src="js/site.js"></script>
 </body>
 </html>
