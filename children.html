@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" href="style(1).css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/design-system.css">
     <title>Children | Book & Cranny</title>  
 </head>
 <body>
@@ -17,7 +18,7 @@
             <div class="navRight">
                 <div class="signin">
                     <img src="./img/signin.png">
-                    <a href="signin.html" target="_blank">SIGN IN</a>
+                    <a href="signin.html">SIGN IN</a>
                      <a href="addtocart.html">
                         <i class="fas fa-shopping-cart"></i>
                         CART
@@ -32,7 +33,7 @@
         <div class="navBottom">
             <a href="index.html"><p class="botItem">HOME</p></a>
             <div class="dropdown">
-                <a href="books.html"><button class="dropbtn">BOOKS</button></a>
+                <a href="books.html" class="dropbtn">BOOKS</a>
                 <div class="dropdownContent">
                     <a href="education.html">Education</a>
                     <a href="novel.html">Novels</a>
@@ -69,67 +70,61 @@
         </div>
         
         <table class="table">
-            <tr>
-                <th>Product</th>
-                <th>Title</th>
-                <th>Description</th>
-                <th>Price</th>
-                <th>Action</th>
-            </tr>
-
-
-             <tbody>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>ISBN</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
                 <tr>
                     <td data-label="Product"><img src="./img/children1.webp" class="productImg" alt="Wrath of the Triple Goddess"></td>
                     <td data-label="Title" class="book-title">Wrath of the Triple Goddess: Percy Jackson and the Olympians, Book 7 (Hardcover)</td>
                     <td data-label="Description" class="book-desc">In his continuing quest to earn college recommendation letters from the gods, Percy has to pet sit the goddess Hecate's polecat and giant mastiff during Halloween week. What could go wrong? Rick Riordan's newest Percy Jackson adventure is full of hilarious set pieces, a diverse cast of gods and monsters, and many other delightful tricks and treats.</td>
-                    <td data-label="Price" class="book-price">>₱879.20</td>
-                    <td data-label="ISBN" class="book-isbn"> 9781368107631</td>
+                    <td data-label="Price" class="book-price">₱879.20</td>
+                    <td data-label="ISBN" class="book-isbn">9781368107631</td>
                     <td data-label="Action" class="action-cell">
                         <input type="number" class="quantity-input" id="quantity1" value="1" min="1" max="10">
-                        <button class="add-to-cart" onclick="addToCart('Wrath of the Triple Goddess: Percy Jackson and the Olympians, Book 7 (Hardcover)', 879.20, '9781368107631', 'education1.webp', document.getElementById('quantity1').value)">
+                        <button class="add-to-cart" onclick="addToCart('Wrath of the Triple Goddess: Percy Jackson and the Olympians, Book 7 (Hardcover)', 879.20, '9781368107631', 'children1.webp', document.getElementById('quantity1').value)">
                             <i class="fas fa-cart-plus"></i> Add
                         </button>
                     </td>
                 </tr>
-
-  <tbody>
                 <tr>
                     <td data-label="Product"><img src="./img/children2.webp" class="productImg" alt="Are You My Mother?"></td>
                     <td data-label="Title" class="book-title">Are You My Mother? (Hardcover)</td>
                     <td data-label="Description" class="book-desc">This must-have classic about a baby bird in search of his mother is the perfect gift for Mother's Day! A baby bird goes in search of his mother in this hilarious Beginner Book edited by Dr. Seuss. When a mother bird's egg starts to jump, she hurries off to make sure she has something for her little one to eat. But as soon as she's gone, out pops the baby bird.</td>
-                    <td data-label="Price" class="book-price">>₱559.00</td>
-                    <td data-label="ISBN" class="book-isbn">  9780394800189</td>
+                    <td data-label="Price" class="book-price">₱559.00</td>
+                    <td data-label="ISBN" class="book-isbn">9780394800189</td>
                     <td data-label="Action" class="action-cell">
                         <input type="number" class="quantity-input" id="quantity2" value="1" min="1" max="10">
-                        <button class="add-to-cart" onclick="addToCart('Are You My Mother? (Hardcover)', 559.00, ' 9780394800189', 'education2.webp', document.getElementById('quantity2').value)">
+                        <button class="add-to-cart" onclick="addToCart('Are You My Mother? (Hardcover)', 559.00, '9780394800189', 'children2.webp', document.getElementById('quantity2').value)">
                             <i class="fas fa-cart-plus"></i> Add
                         </button>
                     </td>
                 </tr>
-
-
- <tbody>
                 <tr>
                     <td data-label="Product"><img src="./img/children3.webp" class="productImg" alt="Tunnel of Bones"></td>
                     <td data-label="Title" class="book-title">Tunnel of Bones: City of Ghosts, Book 2 (Hardcover)</td>
                     <td data-label="Description" class="book-desc">The thrilling sequel to Victoria Schwab's New York Times bestselling City of Ghosts! Trouble is haunting Cassidy Blake . . . even more than usual. She (plus her ghost best friend, Jacob, of course) are in Paris, where Cass's parents are filming their TV show about the world's most haunted cities.</td>
                     <td data-label="Price" class="book-price">₱999.00</td>
-                    <td data-label="ISBN" class="book-isbn"> 9781338111040</td>
+                    <td data-label="ISBN" class="book-isbn">9781338111040</td>
                     <td data-label="Action" class="action-cell">
                         <input type="number" class="quantity-input" id="quantity3" value="1" min="1" max="10">
-                        <button class="add-to-cart" onclick="addToCart('Tunnel of Bones: City of Ghosts, Book 2 (Hardcover)', 999.00, '9781338111040', 'education3.webp', document.getElementById('quantity3').value)">
+                        <button class="add-to-cart" onclick="addToCart('Tunnel of Bones: City of Ghosts, Book 2 (Hardcover)', 999.00, '9781338111040', 'children3.webp', document.getElementById('quantity3').value)">
                             <i class="fas fa-cart-plus"></i> Add
                         </button>
                     </td>
                 </tr>
+            </tbody>
         </table>
     </div>
-    
- 
-    
 
-    
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <footer>
         <div class="footer">
             <img src="./img/footerlogo.png" class="footerLogo">
@@ -146,8 +141,8 @@
                 <a class="footerNumber">0912 345 6789</a>
             </div>
             <div class="footerItem">
-                <img src="./img/location.png" class="footerIcon">
-                <a class="footerNumber">123 Book Street, Manila, Philippines</a>
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                <span class="footerNumber">123 Book Street, Manila, Philippines</span>
             </div>
         </div>
         <div class="footer">
@@ -156,7 +151,7 @@
                 <a href="https://www.facebook.com" target="_blank"><img src="./img/facebook.png" class="social"></a>
                 <a href="https://www.instagram.com" target="_blank"><img src="./img/instagram.png" class="social"></a>
                 <a href="https://www.x.com" target="_blank"><img src="./img/twitter.png" class="social"></a>
-                <a href="https://www.tiktok.com" target="_blank"><img src="./img/tiktok.png" class="social"></a>
+                <a href="https://www.tiktok.com" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
             </div>
             <p class="footerTitle" style="margin-top: 20px;">NEWSLETTER</p>
             <div style="display: flex; margin-top: 10px;">
@@ -166,182 +161,7 @@
         </div>
     </footer>
     
-    <script>
-        function searchBooks() {
-            const input = document.querySelector('.searchInput').value.toLowerCase();
-            const rows = document.querySelectorAll('.table tbody tr');
-            let hasResults = false;
-            
-            rows.forEach(row => {
-                const title = row.cells[1].textContent.toLowerCase();
-                const desc = row.cells[2].textContent.toLowerCase();
-                
-                if (title.includes(input) || desc.includes(input)) {
-                    row.style.display = "";
-                    hasResults = true;
-                } else {
-                    row.style.display = "none";
-                }
-            });
-            
-            // Show message if no results found
-            const titleElement = document.querySelector('.title');
-            if (!hasResults && input.length > 0) {
-                if (!document.querySelector('.no-results')) {
-                    const noResults = document.createElement('p');
-                    noResults.className = 'no-results';
-                    noResults.textContent = 'No matching books found. Try a different search term.';
-                    noResults.style.textAlign = 'center';
-                    noResults.style.marginTop = '2rem';
-                    noResults.style.color = 'var(--dark)';
-                    titleElement.insertAdjacentElement('afterend', noResults);
-                }
-            } else {
-                const noResults = document.querySelector('.no-results');
-                if (noResults) noResults.remove();
-            }
-        }
-
-        // Add to cart functionality with toast notification
-        function addToCart(title, price, isbn, image, quantity) {
-            if (!quantity || quantity < 1) {
-                showToast('Please enter a valid quantity', 'error');
-                return;
-            }
-            
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
-            const existingItem = cart.find(item => item.isbn === isbn);
-            
-            if (existingItem) {
-                existingItem.quantity += parseInt(quantity);
-            } else {
-                cart.push({
-                    title,
-                    price,
-                    isbn,
-                    image,
-                    quantity: parseInt(quantity)
-                });
-            }
-            
-            localStorage.setItem('cart', JSON.stringify(cart));
-            showToast(`${quantity} ${quantity > 1 ? 'copies' : 'copy'} of "${title}" added to cart!`);
-            updateCartCount();
-        }
-
-        // Toast notification
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.className = `toast ${type === 'error' ? 'toast-error' : ''}`;
-            toast.classList.add('show');
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
-
-        // Update cart count in navigation
-        function updateCartCount() {
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
-            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-            const cartLink = document.querySelector('.signin a[href="addtocart.html"]');
-            
-            if (totalItems > 0) {
-                const existingBadge = cartLink.querySelector('.cart-badge');
-                if (existingBadge) {
-                    existingBadge.textContent = totalItems;
-                } else {
-                    const badge = document.createElement('span');
-                    badge.className = 'cart-badge';
-                    badge.textContent = totalItems;
-                    badge.style.marginLeft = '0.5rem';
-                    badge.style.backgroundColor = 'var(--accent)';
-                    badge.style.color = 'white';
-                    badge.style.borderRadius = '50%';
-                    badge.style.width = '20px';
-                    badge.style.height = '20px';
-                    badge.style.display = 'inline-flex';
-                    badge.style.justifyContent = 'center';
-                    badge.style.alignItems = 'center';
-                    badge.style.fontSize = '0.8rem';
-                    cartLink.appendChild(badge);
-                }
-            } else {
-                const badge = cartLink.querySelector('.cart-badge');
-                if (badge) {
-                    badge.remove();
-                }
-            }
-        }
-
-        // Sorting functionality
-        document.getElementById('sortBy').addEventListener('change', function() {
-            const sortValue = this.value;
-            const tbody = document.querySelector('.table tbody');
-            const rows = Array.from(tbody.querySelectorAll('tr'));
-            
-            rows.sort((a, b) => {
-                const aTitle = a.cells[1].textContent.toLowerCase();
-                const bTitle = b.cells[1].textContent.toLowerCase();
-                const aPrice = parseFloat(a.cells[3].textContent.replace(/[^\d.]/g, ''));
-                const bPrice = parseFloat(b.cells[3].textContent.replace(/[^\d.]/g, ''));
-                
-                switch(sortValue) {
-                    case 'title-asc':
-                        return aTitle.localeCompare(bTitle);
-                    case 'title-desc':
-                        return bTitle.localeCompare(aTitle);
-                    case 'price-asc':
-                        return aPrice - bPrice;
-                    case 'price-desc':
-                        return bPrice - aPrice;
-                    default:
-                        return 0;
-                }
-            });
-            
-            // Remove all rows
-            rows.forEach(row => tbody.removeChild(row));
-            
-            // Add sorted rows
-            rows.forEach(row => tbody.appendChild(row));
-        });
-
-        // Price filtering
-        document.getElementById('filterPrice').addEventListener('change', function() {
-            const filterValue = this.value;
-            const rows = document.querySelectorAll('.table tbody tr');
-            
-            rows.forEach(row => {
-                const price = parseFloat(row.cells[3].textContent.replace(/[^\d.]/g, ''));
-                let showRow = true;
-                
-                switch(filterValue) {
-                    case '0-1000':
-                        showRow = price < 1000;
-                        break;
-                    case '1000-1500':
-                        showRow = price >= 1000 && price < 1500;
-                        break;
-                    case '1500-2000':
-                        showRow = price >= 1500 && price < 2000;
-                        break;
-                    case '2000':
-                        showRow = price >= 2000;
-                        break;
-                    default:
-                        showRow = true;
-                }
-                
-                row.style.display = showRow ? "" : "none";
-            });
-        });
-
-        // Initialize cart count on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            updateCartCount();
-        });
-    </script>
+    <script src="js/pages/children.js"></script>
+    <script src="js/site.js"></script>
 </body>
 </html>

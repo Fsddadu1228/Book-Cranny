@@ -1,5 +1,3 @@
-</body>
-</html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,12 +6,38 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <title>Checkout | Book & Cranny</title>
-   <link rel="stylesheet" href="style(10).css">
+   <link rel="stylesheet" href="css/checkout.css">
+   <link rel="stylesheet" href="css/design-system.css">
    
 </head>
-<body>
+<body class="checkout-page">
+    <nav>
+        <div class="navTop">
+            <div class="logo"><a href="index.html"><img src="img/logo.png" alt="Book & Cranny"></a></div>
+            <div class="navRight">
+                <div class="signin">
+                    <img src="img/signin.png" alt="">
+                    <a href="signin.html">SIGN IN</a>
+                    <a href="addtocart.html"><i class="fas fa-shopping-cart" aria-hidden="true"></i> CART</a>
+                </div>
+            </div>
+        </div>
+        <div class="navBottom">
+            <a href="index.html"><p class="botItem">HOME</p></a>
+            <div class="dropdown">
+                <a href="books.html" class="dropbtn">BOOKS</a>
+                <div class="dropdownContent">
+                    <a href="education.html">Education</a>
+                    <a href="novel.html">Novels</a>
+                    <a href="children.html">Children's</a>
+                </div>
+            </div>
+            <a href="about-us.html"><p class="botItem">ABOUT US</p></a>
+        </div>
+    </nav>
     <div class="content">
         <h1 class="title">Checkout</h1>
+        <p><a href="addtocart.html">&larr; Back to cart</a></p>
         <div class="cartItems" id="cartItems">
             <!-- Cart items will be loaded here -->
         </div>
@@ -22,84 +46,43 @@
         <h2>Shipping Information</h2>
         <form id="checkoutForm">
             <label for="name">Name:</label>
-            <input type="text" id="name" required>
+            <input type="text" id="name" name="name" autocomplete="name" required>
 
             <label for="address">Address:</label>
-            <input type="text" id="address" required>
+            <input type="text" id="address" name="address" autocomplete="street-address" required>
 
             <label for="email">Email:</label>
-            <input type="email" id="email" required>
+            <input type="email" id="email" name="email" autocomplete="email" required>
 
             <label for="payment">Payment Method:</label>
             <select id="payment" required>
-                <option value="credit">Credit Card</option>
-                <option value="paypal">PayPal</option>
-                <option value="bank">Bank Transfer</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
             </select>
 
-            <button type="submit">Complete Purchase</button>
+            <button type="submit" id="placeOrderBtn">Complete Purchase</button>
         </form>
     </div>
 
-    <script>
-        // Fetch cart items from the backend
-        async function fetchCartItems() {
-            try {
-                const response = await fetch('cart.php');
-                if (!response.ok) throw new Error('Network response was not ok');
-                return await response.json();
-            } catch (error) {
-                console.error('Error fetching cart items:', error);
-                return [];
-            }
-        }
+    <footer>
+        <div class="footer">
+            <img src="img/footerlogo.png" class="footerLogo" alt="Book & Cranny">
+            <p>Thoughtfully selected books for curious minds.</p>
+        </div>
+        <div class="footer">
+            <p class="footerTitle">Need help?</p>
+            <div class="footerItem"><img src="img/mail.png" class="footerIcon" alt=""><a href="mailto:bookandcranny@gmail.com">bookandcranny@gmail.com</a></div>
+            <div class="footerItem"><img src="img/phone.png" class="footerIcon" alt=""><a href="tel:+639123456789">0912 345 6789</a></div>
+        </div>
+        <div class="footer">
+            <p class="footerTitle">Secure checkout</p>
+            <p>Your cart stays on this device until your order is completed.</p>
+            <p>&copy; <span data-current-year></span> Book & Cranny.</p>
+        </div>
+    </footer>
 
-      async function displayCart() {
-    const cartItemsContainer = document.getElementById('cartItems');
-    const cart = await fetchCartItems();
-    let total = 0;
-
-    cartItemsContainer.innerHTML = '';
-
-    if (cart.length === 0) {
-        cartItemsContainer.innerHTML = '<p>Your cart is empty</p>';
-        document.getElementById('totalPrice').textContent = 'Total: ₱0.00';
-        return;
-    }
-
-    cart.forEach(item => {
-        const itemDiv = document.createElement('div');
-        itemDiv.className = 'cartItem';
-        
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
-        
-        itemDiv.innerHTML = `
-            <div>
-                <strong>${item.title}</strong>
-                <div>₱${item.price.toFixed(2)} x ${item.quantity}</div>
-            </div>
-            <div class="item-controls">
-                <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" ${item.quantity <= 1 ? 'disabled' : ''}>
-                    <i class="fas fa-minus"></i>
-                </button>
-                <span>${item.quantity}</span>
-                <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})">
-                    <i class="fas fa-plus"></i>
-                </button>
-                <button onclick="removeItem(${item.id})">
-                    <i class="fas fa-trash"></i>
-                </button>
-            </div>
-            <div>₱${itemTotal.toFixed(2)}</div>
-        `;
-        
-        cartItemsContainer.appendChild(itemDiv);
-    });
-
-    document.getElementById('totalPrice').textContent = `Total: ₱${total.toFixed(2)}`;
-}
-
-    </script>
+    <script src="js/pages/checkout.js"></script>
+    <script src="js/site.js"></script>
 </body>
 </html>
